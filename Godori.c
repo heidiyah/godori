@@ -67,7 +67,7 @@ char card_type_name[4][7] = {"Bright", "Ribbon", "Animal", "Junk"};  //strings f
 int card_month[48] = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12};
 char month_name[12][10] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 char month_plant[12][15] = {"Pine", "Plum Blossom", "Cherry Blossom", "Wisteria", "Iris", "Peony", "Clover", "Pampas Grass", "Chrysanthemum", "Maple", "Paulownia", "Willow"};
-bool cards_in_deck[48] = {true};    //for all card trackers, true if present and false if absent
+bool cards_in_deck[48];    //for all card trackers, true if present and false if absent
 bool cards_in_field[48] = {false};
 int num_rounds[3] = {3, 6, 12};
 
@@ -81,15 +81,16 @@ bool player_captured[48] = {false};
 
 /* counters/variables */
 bool players_turn;
+bool is_player_dealer;
 int desired_rounds = 1;
 
-/* prototypes here */
+/* prototypes */
 void game_setup(void);
 void play_card(void);
 void take_card(void);
 void capture_cards(void);
 void calculate_score(void);
-void choose_rand_card(void);    //count available cards, pick random one, mark as used
+void choose_rand_card(bool pick_card[], bool place_card[]);    //count available cards, pick random one, mark as used
 
 /**************************************************************************************
  * main: calls game_setup, play_card, take_card, capture_cards, and calculate_score.  *
@@ -108,11 +109,18 @@ void choose_rand_card(void);    //count available cards, pick random one, mark a
 /*------------Set up game: determine rounds, first player, and deals--------------------*/
  void game_setup(void) 
  {
+    //set cards_in_deck to all true (present) to begin with
+    for (int i = 0; i < MAX_CARDS; i++)
+        cards_in_deck[i] = true;
+    
+    /*
     //select number of rounds
-    printf("Let's start a game of Godori!\n How many rounds would you like to play?\n");
-    printf("Enter 0 for 3 rounds, 1 for 6 rounds, or 2 for 12 rounds: ");
-    scanf("%d", &desired_rounds);
-    printf("Great! We'll play for %d rounds.\n", num_rounds[desired_rounds]);
+    if (desired_rounds == 1) {
+        printf("Let's start a game of Godori!\n How many rounds would you like to play?\n");
+        printf("Enter 0 for 3 rounds, 1 for 6 rounds, or 2 for 12 rounds: ");
+        scanf("%d", &desired_rounds);
+        printf("Great! We'll play for %d rounds.\n", num_rounds[desired_rounds]);
+    }
 
     //Select random card to determine dealer
     printf("Now let's see who goes first. We'll pick a random card.\n");
@@ -125,15 +133,47 @@ void choose_rand_card(void);    //count available cards, pick random one, mark a
     } while (guess1 == guess2);
 
     players_turn = card_month[guess1] > card_month[guess2];     //IMPLEMENT LATER: change order if before 8PM
+    is_player_dealer != players_turn;   //dealer goes 2nd
     
     if (players_turn == true)
         printf("You get to go first!\n");
     else
         printf("The npc goes first!\n");
-
+*/
     //Deal cards
-    
+
+
+    choose_rand_card(cards_in_deck, cards_in_field);
     
 
 
+ }
+
+ /*--------------Scan available cards and choose a random one--------------------*/
+ void choose_rand_card(bool pick_card[], bool place_card[])
+ {
+    int available_cards = 0;
+    int rand_card, index, i;
+    srand((unsigned) time(NULL));
+
+    for (i = 0; i < MAX_CARDS; i++) {
+        if (pick_card[i] == true) {
+            ++available_cards;
+        }
+    }
+
+    rand_card = rand() % available_cards;
+    printf("cards available: %d\n random card: %d\n", available_cards, rand_card);
+
+    available_cards = 0;
+    for (i = 0; i < MAX_CARDS; i++)
+        if (pick_card[i] == true) {
+            ++available_cards;
+            if (available_cards == rand_card) {
+                printf("available card #: %d\n random card index: %d\n", available_cards, i);
+                pick_card[i] = false;
+                place_card[i] = true;
+                return;
+            }
+        }
  }
