@@ -2,27 +2,26 @@ Goal: Program a 2-person Godori (Go-Stop) game without betting and with the comp
 
 
 Game Prep:
-1. Ask player for desired rounds: 3, 6, 12, or first to reach 50 points.
+1. Ask player for desired rounds: 3, 6, 12, or first to reach 50 points (save for later, complicated).
 2. bimilnajjang - each player draws a random card, if after 8pm earliest month goes first, if during day goes last.
 3. Deal - 10 cards to each player, 8 to field, rest to draw pile.
 4. Check hands for sets of 4 - win or draw if both players have sets. Check field for set of 3, stack together.
 5. If no win, can choose to reveal set of 3 (doubles points, multiplies)
 
 Gameplay:
-1. Check for joker in hand, reveal and capture it. Then draw replacement from draw pile. Check for set of 4 and triplet again. 
-2. Choose card in hand to play (card/s must match month, cards remain on field)
+1. Choose card in hand to play (card/s must match month, cards remain on field)
     a. If set of 3 play all (bombs the field).  
     b. If 2 cards are a match player gets to choose which they want.
     c. If no month lay upright along others in field.
     d. Can lay a card that doesn't match in the field.
-3. Take a card from the draw pile
+2. Take a card from the draw pile
     a. If it belongs to the same month as another card in the field take both cards.
     b. If it matches 2 cards, player chooses which to take.
     c. If the card matches 3 cards, take all.
     d. If no match, lay in field.
-4. Matched cards are placed in player's score pile
+3. Matched cards are placed in player's score pile
     a. special events are checked (involve stealing junk card).
-5. Score pile is checked
+4. Score pile is checked
     a. If minimum point requirement is met, player decides to Stop or Go
         i. Go - play resumes, cannot call again until points increase.
         ii. Stop - Scores are calculated.
@@ -53,5 +52,5 @@ Track score until end of rounds.
 
 Coding:
 - Assign arrays to card names, point values, and type (bright, animal, etc.). Index will link them together.
-- Need functions that update hand, field, score pile
+- Need functions that update hand, field, score pile, check if minimum points have been reached
 - 
