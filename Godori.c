@@ -141,10 +141,58 @@ void choose_rand_card(bool pick_card[], bool place_card[]);    //count available
         printf("The npc goes first!\n");
 */
     //Deal cards
-
-
-    choose_rand_card(cards_in_deck, cards_in_field);
+    for (int i = 0; i < 2; i++) {
+        for (int j = 0; j < (DEAL_TO_FIELD / 2); j++) {
+            choose_rand_card(cards_in_deck, cards_in_field);
+        }
+        if (is_player_dealer == false) {
+            for (int j = 0; j < (DEAL_TO_PLAYERS / 2); j++) {
+                choose_rand_card(cards_in_deck, player_hand);
+            }
+            for (int j = 0; j < (DEAL_TO_PLAYERS / 2); j++) {
+                choose_rand_card(cards_in_deck, npc_hand);
+            }
+        } else {
+            for (int j = 0; j < (DEAL_TO_PLAYERS / 2); j++) {
+                choose_rand_card(cards_in_deck, npc_hand);
+            }
+            for (int j = 0; j < (DEAL_TO_PLAYERS / 2); j++) {
+                choose_rand_card(cards_in_deck, player_hand);
+            }
+        }
+    }
     
+    /*   Check that cards are being dealt appropriately
+    int a = 0, b = 0, c = 0;
+    for (int i = 0; i < MAX_CARDS; i++) {
+        if (cards_in_field[i] == true) {
+            ++a;
+        }
+        if (npc_hand[i] == true) {
+            ++b;
+        }
+        if (player_hand[i] == true) {
+            ++c;
+        }
+    }
+    printf("field: %d\nnpc: %d\nplayer: %d\n", a, b, c);
+    */
+
+    //Check hands for sets of 4 (automatically win)
+    for (int i = 0; i < MAX_CARDS / 4; i++) {
+        int counter = 0;
+        for (int j = 0; j < 4; j++) {
+            if (player_hand[4 * i + j] == true) {
+                ++counter;
+            } 
+        }
+        if (counter == 4) {
+            printf("Player had 4 cards of the same month and wins the game!\n");
+            return;
+        }
+    }
+
+    printf("The cards have been dealt, your hand is:");
 
 
  }
@@ -163,14 +211,14 @@ void choose_rand_card(bool pick_card[], bool place_card[]);    //count available
     }
 
     rand_card = rand() % available_cards;
-    printf("cards available: %d\n random card: %d\n", available_cards, rand_card);
+    //printf("cards available: %d\n random card: %d\n", available_cards, rand_card);
 
     available_cards = 0;
     for (i = 0; i < MAX_CARDS; i++)
         if (pick_card[i] == true) {
             ++available_cards;
-            if (available_cards == rand_card) {
-                printf("available card #: %d\n random card index: %d\n", available_cards, i);
+            if ((available_cards - 1) == rand_card) {
+                //printf("available card #: %d\n random card index: %d\n", available_cards, i);
                 pick_card[i] = false;
                 place_card[i] = true;
                 return;
