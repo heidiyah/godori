@@ -50,7 +50,6 @@ Track score until end of rounds.
 
 *************************************************************************************************************************************
 
-Coding:
-- Assign arrays to card names, point values, and type (bright, animal, etc.). Index will link them together.
-- Need functions that update hand, field, score pile, check if minimum points have been reached
-- 
+Coding to do:
+- get multiple files working
+- avoid using card_month and instead structure of card order
