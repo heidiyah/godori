@@ -5,10 +5,6 @@
 #include "card.h"
 
 /*----------#define here:-----------*/
-#define PLAYER 0
-#define NPC 1
-#define FIELD 2
-#define DECK 3
 
 int num_rounds[3] = {3, 6, 12};
 
@@ -21,16 +17,15 @@ void game_setup(void)
 {
     // Game setup
     put_cards_in_deck();
-    
     //select_rounds(); // NOT IMPLEMENTED YET IN GAMEPLAY
     determine_dealer(); // calls choose_rand_card()
     deal_cards(is_player_dealer);
     check_set_of_four();
-    printf("Completed program\n");
     //show_hand(PLAYER);
     //show_hand(player_hand, card_locations[PLAYER]);
     //show_set_of_three();
 
+    printf("Completed program\n");
 
     return;
 }
@@ -61,7 +56,7 @@ void determine_dealer(void)
         guess2 = rand() % DECK_SIZE;
     } while (guess1 == guess2);
 
-    players_turn = card_month[guess1] > card_month[guess2];     //IMPLEMENT LATER: change order if before 8PM
+    players_turn = card_info[guess1].month > card_info[guess2].month; //IMPLEMENT LATER: change order if before 8PM
     is_player_dealer != players_turn;   //dealer goes 2nd
     
     if (players_turn == true)
@@ -71,3 +66,6 @@ void determine_dealer(void)
 
     return;
 }
+
+/*-------------------Utilities---------------------*/
+
