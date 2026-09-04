@@ -21,11 +21,10 @@ void game_setup(void)
     determine_dealer(); // calls choose_rand_card()
     deal_cards(is_player_dealer);
     check_set_of_four();
-    //show_hand(PLAYER);
-    //show_hand(player_hand, card_locations[PLAYER]);
+    show_hand(PLAYER);
     //show_set_of_three();
 
-    printf("Completed program\n");
+    printf("Completed startup\n");
 
     return;
 }

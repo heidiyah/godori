@@ -12,6 +12,7 @@
 #define DECK_SIZE 48
 
 enum category {BRIGHT, RIBBON, ANIMAL, JUNK};
+enum location {DECK, FIELD, PLAYER, PLAYER_CAPTURED, NPC, NPC_CAPTURED};
 
 /* categories in card.h: Bright = 0, Ribbon = 1, Animal = 2, Junk = 3 */
 struct card {
@@ -37,12 +38,8 @@ void capture_cards(void);
 */
 
 /* Utilities */
-/*
 void show_hand(int card_hand);
-*/
 void choose_rand_card(int desired_location);    //count available cards, pick random one, mark as used
 void put_cards_in_deck(void);
-
-//void show_hand(bool cards[], char location[]);
 
 #endif

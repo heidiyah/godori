@@ -6,29 +6,6 @@
 #define DEAL_TO_PLAYERS 10
 #define DEAL_TO_FIELD 8
 
-/* Point Cards */
-/*
-#define CRANE 0     //brights
-#define CURTAIN 8
-#define MOON 28
-#define PHEONIX 40
-#define RAIN_MAN 44
-#define NIGHTINGALE 4   //birds
-#define GEESE 29
-#define CUCKOO 12
-#define PINE_RED_RIBBON 1   //red poetry ribbons
-#define PLUM_RED_RIBBON 5
-#define CHERRY_RED_RIBBON 13
-#define PEONY_BLUE_RIBBON 25    //blue poetry ribbons
-#define CHRYSANTHEMUM_BLUE_RIBBON 33
-#define MAPLE_BLUE_RIBBON 37
-#define WISTERIA_PLAIN_RIBBON 17    //red plain ribbons
-#define PAULOWNIA_PLAIN_RIBBON 21
-#define CLOVER_PLAIN_RIBBON 29
-#define PAULOWNIA_CHAFF 43  //double junk cards
-#define WILLOW_CHAFF 47
-*/
-
 /*----------------card database/info----------------*/
 /* categories in card.h: Bright = 0, Ribbon = 1, Animal = 2, Junk = 3 */
 
@@ -48,55 +25,13 @@ const struct card card_info[48] =
 };
 
 /* Card/game information    */
-/*
-char card_name[48][12] = {"Crane", "Red Poetry", "Chaff", "Chaff", 
-    "Nightingale", "Red Poetry", "Chaff", "Chaff", 
-    "Curtain", "Red Poetry", "Chaff", "Chaff", 
-    "Cuckoo", "Red Plain", "Chaff", "Chaff", 
-    "Bridge", "Red Plain", "Chaff", "Chaff", 
-    "Butterfly", "Blue Poetry", "Chaff", "Chaff",
-    "Boar", "Red Plain", "Chaff", "Chaff",
-    "Moon", "Geese", "Chaff", "Chaff",
-    "Sake Cup", "Blue Poetry", "Chaff", "Chaff",
-    "Deer", "Blue Poetry", "Chaff", "Chaff",
-    "Pheonix", "Chaff", "Chaff", "Red Chaff",
-    "Rain Man", "Swallow", "Plain Red", "Lightning"};
-char card_type[48] = {'b', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'b', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'b', 'a', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'a', 'r', 'j', 'j', 
-                        'b', 'j', 'j', 'j', 
-                        'b', 'a', 'r', 'j'};
-                        */
-char card_type_name[4][7] = {"Bright", "Ribbon", "Animal", "Junk"};  //strings for the abbreviations b, r, a, & j in the array above
-//int card_month[48] = {1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 6, 6, 6, 6, 7, 7, 7, 7, 8, 8, 8, 8, 9, 9, 9, 9, 10, 10, 10, 10, 11, 11, 11, 11, 12, 12, 12, 12};
+char card_type_name[4][7] = {"Bright", "Ribbon", "Animal", "Junk"};
 char month_name[12][10] = {"January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"};
 char month_plant[12][15] = {"Pine", "Plum Blossom", "Cherry Blossom", "Wisteria", "Iris", "Peony", "Clover", "Pampas Grass", "Chrysanthemum", "Maple", "Paulownia", "Willow"};
 
 /* deck and field card info */
-enum location {DECK, FIELD, PLAYER, PLAYER_CAPTURED, NPC, NPC_CAPTURED};
 char card_location_names[6][20] = {"Deck", "Field", "Player", "Player's Score Pile", "NPC", "NPC's Score Pile"};
 int card_locations[48];
-/*
-bool cards_in_deck[48];    //for all card trackers, true if present and false if absent
-bool cards_in_field[48] = {false};
-
-/* npc card info */
-/*
-bool npc_hand[48] = {false};
-bool npc_captured[48] = {false};
-
-/* player card info */
-/*
-bool player_hand[48] = {false};
-bool player_captured[48] = {false};
-*/
 
 void deal_cards(bool is_player_dealer)
 {
@@ -163,31 +98,30 @@ void check_set_of_four(void)
 
 void show_set_of_three(void)
  {
-
+    
  }
  
 
  /*-------------------Utilities----------------------*/
-  //void show_hand(bool cards[], char locations[])
   void show_hand(int card_hand)
  {
-   /* printf("%s cards are:\n", card_locations[card_hand]);
-    for (int i = 0; i < DECK_SIZE / 4; i++) {
-        for (int j = 0; j < 4; j++) {
-            if (cards[4 * i + j] == true) {
-                printf("%s-%s: %s ", month_name[i], month_plant[i], card_name[4 * i + j]);
-                int type;
-                switch (card_type[4 * i + j]) {
-                    case 'b': type = BRIGHT; break;
-                    case 'r': type = RIBBON; break;
-                    case 'a': type = ANIMAL; break;
-                    case 'j': type = JUNK; break;
-                    default:  printf("Could not determine card type.\n");
+    int month, type;
+    printf("%s cards are:\n", card_location_names[card_hand]);
+    for (int i = 0; i < DECK_SIZE; i++) {
+        if (card_locations[i] == card_hand) {
+            month = card_info[i].month - 1; // to match indices
+            printf("%s-%s: %s ", month_name[month], month_plant[month], card_info[i].name);
+            switch (card_info[i].category) {
+                    case 0: type = BRIGHT; break;
+                    case 1: type = RIBBON; break;
+                    case 2: type = ANIMAL; break;
+                    case 3: type = JUNK; break;
+                    default: printf("Could not determine card type.\n");
                 }
+                //printf("category = %d\n", card_info[4 * i + j].category);
                 printf("(%s)\n", card_type_name[type]);
-            }
         }
-    }*/
+    }
 
     return;
  }
@@ -225,7 +159,7 @@ void show_set_of_three(void)
 {
     //set cards_in_deck to all true (present) to begin with
     for (int i = 0; i < DECK_SIZE; i++)
-        card_locations[i] = 0;
+        card_locations[i] = DECK;
 
     return;
 }
