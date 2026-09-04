@@ -11,18 +11,16 @@ int num_rounds[3] = {3, 6, 12};
 /* counters/variables */
 bool players_turn;
 bool is_player_dealer;
+bool redeal;
 
 /*------------Set up game: determine rounds, first player, and deals--------------------*/
 void game_setup(void)
 {
-    // Game setup
-    put_cards_in_deck();
     //select_rounds(); // NOT IMPLEMENTED YET IN GAMEPLAY
-    determine_dealer(); // calls choose_rand_card()
-    deal_cards(is_player_dealer);
+    deal_loop(); // puts cards in deck, picks dealer, deals, checks if redeal is needed
     check_set_of_four();
     show_hand(PLAYER);
-    //show_set_of_three();
+    show_set_of_three();
 
     printf("Completed startup\n");
 
@@ -67,4 +65,17 @@ void determine_dealer(void)
 }
 
 /*-------------------Utilities---------------------*/
-
+void deal_loop(void)
+{
+    do {
+        redeal = false;
+        put_cards_in_deck();
+        //printf("Cards are in deck\n");
+        determine_dealer(); // calls choose_rand_card()
+        //printf("Dealer determined\n");
+        redeal = deal_cards(is_player_dealer);
+        printf("%d", redeal);
+    } while (redeal == true);
+    
+    return;
+}

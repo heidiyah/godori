@@ -25,7 +25,7 @@ extern const struct card card_info[48];
 
 /*-------------prototypes:---------------*/
 /* game prep */
-void deal_cards(bool is_player_dealer);
+bool deal_cards(bool is_player_dealer);
 void check_set_of_four(void);
 void show_set_of_three(void);
 
@@ -41,5 +41,6 @@ void capture_cards(void);
 void show_hand(int card_hand);
 void choose_rand_card(int desired_location);    //count available cards, pick random one, mark as used
 void put_cards_in_deck(void);
+void tally_months(int tally[], int size, int location);
 
 #endif

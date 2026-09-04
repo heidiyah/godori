@@ -5,6 +5,7 @@ Game Prep:
 1. Ask player for desired rounds: 3, 6, 12, or first to reach 50 points (save for later, complicated).
 2. bimilnajjang - each player draws a random card, if after 8pm earliest month goes first, if during day goes last.
 3. Deal - 10 cards to each player, 8 to field, rest to draw pile.
+3.1: Check field for set of 4, if so re-deal.
 4. Check hands for sets of 4 - win or draw if both players have sets. Check field for set of 3, stack together.
 5. If no win, can choose to reveal set of 3 (doubles points, multiplies)
 

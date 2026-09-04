@@ -33,7 +33,7 @@ char month_plant[12][15] = {"Pine", "Plum Blossom", "Cherry Blossom", "Wisteria"
 char card_location_names[6][20] = {"Deck", "Field", "Player", "Player's Score Pile", "NPC", "NPC's Score Pile"};
 int card_locations[48];
 
-void deal_cards(bool is_player_dealer)
+bool deal_cards(bool is_player_dealer)
 {
     for (int i = 0; i < 2; i++) {
         for (int j = 0; j < (DEAL_TO_FIELD / 2); j++) {
@@ -56,6 +56,18 @@ void deal_cards(bool is_player_dealer)
         }
     }
 
+    // check field for set of 4, if so re-deal
+    int tally[12], size = 12, set_limit = 3;
+
+    tally_months(tally, size, FIELD);
+    // check for sets of 4
+    for (int i = 0; i < 12; i++) {
+        if (tally[i] >= set_limit) {
+            printf("A set of 4 was dealt to the field, must deal again!\n");
+            return true;
+        }
+    }
+    
     /*
     // Check that cards are being dealt appropriately
     int a = 0, b = 0, c = 0;
@@ -73,32 +85,43 @@ void deal_cards(bool is_player_dealer)
     printf("field: %d\nnpc: %d\nplayer: %d\n", a, b, c);
     */
 
-    return;
+    return 0;
 }
 
 void check_set_of_four(void)
 {
-    for (int n = 3; n < 6; n += 2) {
-        for (int i = 0; i < DECK_SIZE / 4; i++) {
-            int counter = 0;
-            for (int j = 0; j < 4; j++) {
-                if (card_locations[4 * i + j] == n) {
-                    ++counter;
-                } 
-            }
-            if (counter == 4) {
-                printf("Player had 4 cards of the same month and wins the game!\n");
-                return;
-            }
+    int tally[12], size = 12, set_limit = 4;
+
+    tally_months(tally, size, PLAYER);
+    // check for sets of 4
+    for (int i = 0; i < 12; i++) {
+        if (tally[i] >= set_limit) {
+            printf("You had 4 cards of the month %s and wins the game!\n", month_name[i]);
+            return;
         }
     }
-    printf("checked for sets of 4\n");
+
+    // add check for npc
+
     return;
 }
 
 void show_set_of_three(void)
  {
-    
+    int tally[12], size = 12, set_limit = 3;
+    // check player's hand
+    tally_months(tally, size, PLAYER);
+
+    for (int i = 0; i < 12; i++) {
+        if (tally[i] >= set_limit) {
+            printf("You have 3 cards of the month %s, do you want to show them to double your final score?\n", month_name[i]);
+            return;
+        }
+    }
+
+    // add check for NPC's hand
+
+    return;
  }
  
 
@@ -160,6 +183,24 @@ void show_set_of_three(void)
     //set cards_in_deck to all true (present) to begin with
     for (int i = 0; i < DECK_SIZE; i++)
         card_locations[i] = DECK;
+
+    return;
+}
+
+void tally_months(int tally[], int size, int location)
+{
+    int month;
+    // initialize tally to zeros
+    for (int i = 0; i < size; i++) {
+        tally[i] = 0;
+    }
+    // count how many cards of each month are present
+    for (int i = 0; i < DECK_SIZE; i++) {
+        if (card_locations[i] == location) {
+            month = card_info[i].month;
+            tally[month - 1] += 1;
+        }
+    }
 
     return;
 }

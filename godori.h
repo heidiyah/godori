@@ -25,7 +25,7 @@ void determine_dealer(void);
 void calculate_score(void);
 
 /* Utilities */
-
+void deal_loop(void);
 
 
 
