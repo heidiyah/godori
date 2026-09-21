@@ -74,7 +74,7 @@ void deal_loop(void)
         determine_dealer(); // calls choose_rand_card()
         //printf("Dealer determined\n");
         redeal = deal_cards(is_player_dealer);
-        printf("%d", redeal);
+        //printf("%d", redeal);
     } while (redeal == true);
     
     return;

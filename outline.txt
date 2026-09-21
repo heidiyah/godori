@@ -52,5 +52,14 @@ Track score until end of rounds.
 *************************************************************************************************************************************
 
 Coding to do:
-- get multiple files working
-- avoid using card_month and instead structure of card order
+x get multiple files working
+x avoid using card_month and instead structure of card order
+- complete show_set_of_three:
+    - log decision to show set as final score multiplier
+    - add hidden npc decision (random) to also show or hide set of show_set_of_three
+- develop game_loop()
+    - 
+
+
+
+- Implement rounds (after base game is completed)
