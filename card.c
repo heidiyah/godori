@@ -10,18 +10,18 @@
 /* categories in card.h: Bright = 0, Ribbon = 1, Animal = 2, Junk = 3 */
 
 const struct card card_info[48] = 
-{{"Crane", 1, 0},           {"Red Poetry", 1, 1, 'r'},      {"Chaff", 1, 3},        {"Chaff", 1, 3},
-{"Nightingale", 2, 2, 'a'}, {"Red Poetry", 2, 1, 'r'},      {"Chaff", 2, 3},        {"Chaff", 2, 3},
-{"Curtain", 3, 0},          {"Red Poetry", 3, 1, 'r'},      {"Chaff", 3, 3},        {"Chaff", 3, 3},
-{"Cuckoo", 4, 2, 'a'},      {"Red Plain", 4, 1, 'p'},       {"Chaff", 4, 3},        {"Chaff", 4, 3},
-{"Bridge", 5, 2},           {"Red Plain", 5, 1, 'p'},       {"Chaff", 5, 3},        {"Chaff", 5, 3},
-{"Butterfly", 6, 2},        {"Blue Poetry", 6, 1, 'b'},     {"Chaff", 6, 3},        {"Chaff", 6, 3},
-{"Boar", 7, 2},             {"Red Plain", 7, 1, 'p'},       {"Chaff", 7, 3},        {"Chaff", 7, 3},
-{"Moon", 8, 0},             {"Geese", 8, 2, 'a'},           {"Chaff", 8, 3},        {"Chaff", 8, 3},
-{"Sake Cup", 9, 2},         {"Blue Poetry", 9, 1, 'b'},     {"Chaff", 8, 3},        {"Chaff", 8, 3},
-{"Deer", 10, 2},            {"Blue Poetry", 10, 1, 'b'},    {"Chaff", 10, 3},       {"Chaff", 10, 3},
-{"Pheonix", 11, 0, 'a'},    {"Chaff", 11, 3},               {"Chaff", 11, 3},       {"Red Chaff", 11, 3, 'd'},
-{"Rain Main", 12, 0},       {"Swallow", 12, 2},             {"Plain Red", 12, 1},   {"Lightning", 12, 3, 'd'}
+{{"Crane", 0, 0},           {"Red Poetry", 0, 1, 'r'},      {"Chaff", 0, 3},        {"Chaff", 0, 3},
+{"Nightingale", 1, 2, 'a'}, {"Red Poetry", 1, 1, 'r'},      {"Chaff", 1, 3},        {"Chaff", 1, 3},
+{"Curtain", 2, 0},          {"Red Poetry", 2, 1, 'r'},      {"Chaff", 2, 3},        {"Chaff", 2, 3},
+{"Cuckoo", 3, 2, 'a'},      {"Red Plain", 3, 1, 'p'},       {"Chaff", 3, 3},        {"Chaff", 3, 3},
+{"Bridge", 4, 2},           {"Red Plain", 4, 1, 'p'},       {"Chaff", 4, 3},        {"Chaff", 4, 3},
+{"Butterfly", 5, 2},        {"Blue Poetry", 5, 1, 'b'},     {"Chaff", 5, 3},        {"Chaff", 5, 3},
+{"Boar", 6, 2},             {"Red Plain", 6, 1, 'p'},       {"Chaff", 6, 3},        {"Chaff", 6, 3},
+{"Moon", 7, 0},             {"Geese", 7, 2, 'a'},           {"Chaff", 7, 3},        {"Chaff", 7, 3},
+{"Sake Cup", 8, 2},         {"Blue Poetry", 8, 1, 'b'},     {"Chaff", 8, 3},        {"Chaff", 8, 3},
+{"Deer", 9, 2},            {"Blue Poetry", 9, 1, 'b'},    {"Chaff", 9, 3},       {"Chaff", 9, 3},
+{"Pheonix", 10, 0, 'a'},    {"Chaff", 10, 3},               {"Chaff", 10, 3},       {"Red Chaff", 10, 3, 'd'},
+{"Rain Main", 11, 0},       {"Swallow", 11, 2},             {"Plain Red", 11, 1},   {"Lightning", 11, 3, 'd'}
 };
 
 /* Card/game information    */
@@ -144,8 +144,8 @@ void show_set_of_three(void)
     for (int i = 0; i < 12; i++) {
         if (tally[i] >= set_limit) {
 
-            month = i + 1;
-            decision_npc = 1;//rand() % 2; // 2 players, change if implementing multiple players
+            month = i;
+            decision_npc = rand() % 2; // 2 players, change if implementing multiple players
 
             switch (decision_npc) {
                 case 1: participant_scores[NPC/2 - 1].multiplier = 2;
@@ -160,13 +160,6 @@ void show_set_of_three(void)
     if (decision_npc == 1) {
         int type;
         for (int i = 0; i < DECK_SIZE; i++) {
-            /*printf("i=%d: location=%d, month=%d, target month=%d, name=%s\n",
-                i,
-                card_locations[i],
-                card_info[i].month,
-                month,
-                card_info[i].name);*/
-
             if (card_locations[i] == NPC && card_info[i].month == month) {
                 printf("%s-%s: %s ", month_name[month], month_plant[month], card_info[i].name);
                 switch (card_info[i].category) {
@@ -193,7 +186,7 @@ void show_set_of_three(void)
     printf("%s cards are:\n", card_location_names[card_hand]);
     for (int i = 0; i < DECK_SIZE; i++) {
         if (card_locations[i] == card_hand) {
-            month = card_info[i].month - 1; // to match indices
+            month = card_info[i].month;
             printf("%s-%s: %s ", month_name[month], month_plant[month], card_info[i].name);
             switch (card_info[i].category) {
                     case 0: type = BRIGHT; break;
@@ -258,7 +251,7 @@ void tally_months(int tally[], int size, int location)
     for (int i = 0; i < DECK_SIZE; i++) {
         if (card_locations[i] == location) {
             month = card_info[i].month;
-            tally[month - 1] += 1;
+            tally[month] += 1;
         }
     }
 

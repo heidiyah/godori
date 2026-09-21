@@ -59,7 +59,11 @@ x complete show_set_of_three:
         x decide on score structure/tracking
     x add hidden npc decision (random) to also show or hide set of show_set_of_three
 - develop game_loop()
-    - 
+    - fnc for play a card:
+        - show player their cards, assign #'s to choose from
+            - further specify if 2 cards on field in same month of chosen card
+        - if no card in field lay chosen in field (add confirmation message if there are cards that match)
+        
 
 
 

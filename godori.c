@@ -31,6 +31,15 @@ void game_setup(void)
     return;
 }
 
+void game_loop(void)
+{
+    
+
+
+
+    return;
+}
+
 
 
 
