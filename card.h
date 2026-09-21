@@ -23,6 +23,15 @@ struct card {
 };
 extern const struct card card_info[48];
 
+/* player and npc score info */
+struct score {
+    int multiplier;
+    int yaku;
+    int bonus;
+    int num_of_gos;
+};
+extern struct score participant_scores[2];
+
 /*-------------prototypes:---------------*/
 /* game prep */
 bool deal_cards(bool is_player_dealer);

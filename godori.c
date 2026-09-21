@@ -19,7 +19,11 @@ void game_setup(void)
     //select_rounds(); // NOT IMPLEMENTED YET IN GAMEPLAY
     deal_loop(); // puts cards in deck, picks dealer, deals, checks if redeal is needed
     check_set_of_four();
+    printf("\n");
     show_hand(PLAYER);
+    printf("\n");
+    show_hand(FIELD);
+    printf("\n");
     show_set_of_three();
 
     printf("Completed startup\n");
@@ -44,9 +48,8 @@ void select_rounds(void)
 
 void determine_dealer(void)
 {
-    printf("Now let's see who goes first. We'll pick a random card.\n");
+    printf("Let's see who goes first. We'll pick a random card.\n");
 
-    srand((unsigned) time(NULL));   //seeds with current time
     int guess1, guess2;
     do {
         guess1 = rand() % DECK_SIZE;
@@ -54,7 +57,7 @@ void determine_dealer(void)
     } while (guess1 == guess2);
 
     players_turn = card_info[guess1].month > card_info[guess2].month; //IMPLEMENT LATER: change order if before 8PM
-    is_player_dealer != players_turn;   //dealer goes 2nd
+    is_player_dealer = !players_turn;   //dealer goes 2nd
     
     if (players_turn == true)
         printf("You get to go first!\n");

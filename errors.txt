@@ -1,0 +1,2 @@
+-Seemingly random loop of dealing set of 4 to field and choosing dealer (always the player initially chosen, never switches):
+    possibly fixed by error in assignment in dealer function

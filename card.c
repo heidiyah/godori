@@ -33,6 +33,9 @@ char month_plant[12][15] = {"Pine", "Plum Blossom", "Cherry Blossom", "Wisteria"
 char card_location_names[6][20] = {"Deck", "Field", "Player", "Player's Score Pile", "NPC", "NPC's Score Pile"};
 int card_locations[48];
 
+/* point info */
+struct score participant_scores[2] = {{0, 0, 0, 0}, {0, 0, 0, 0}};  // will need to divide PLAYER and NPC enums by 2 and subtract 1 to get desired element
+
 bool deal_cards(bool is_player_dealer)
 {
     for (int i = 0; i < 2; i++) {
@@ -109,17 +112,75 @@ void check_set_of_four(void)
 void show_set_of_three(void)
  {
     int tally[12], size = 12, set_limit = 3;
+    char answer;
     // check player's hand
     tally_months(tally, size, PLAYER);
 
+    printf("Checking Player's hand for a set of 3....\n");
     for (int i = 0; i < 12; i++) {
         if (tally[i] >= set_limit) {
-            printf("You have 3 cards of the month %s, do you want to show them to double your final score?\n", month_name[i]);
-            return;
+            printf("You have 3 cards of the month %s, do you want to show them to double your final score? (answer y/n): ", month_name[i]);
+            scanf("%c", &answer);
+
+            switch (answer) {
+                case 'y': case 'Y': participant_scores[PLAYER/2 - 1].multiplier = 2;
+                    printf("The enemy has seen your disadvantage, a 2x multiplier is applied to your final score upon winning.\n");
+                    break;
+                case 'n': case 'N': break;
+                default: printf("Invalid response\n");
+            }
+            goto exit_loop;
         }
     }
 
-    // add check for NPC's hand
+    // check for NPC's hand, randomly decides to show or not
+    exit_loop:
+        printf("Checking NPC's hand for a set of 3....\n");
+
+    int decision_npc, month;
+
+    tally_months(tally, size, NPC);
+
+    for (int i = 0; i < 12; i++) {
+        if (tally[i] >= set_limit) {
+
+            month = i + 1;
+            decision_npc = 1;//rand() % 2; // 2 players, change if implementing multiple players
+
+            switch (decision_npc) {
+                case 1: participant_scores[NPC/2 - 1].multiplier = 2;
+                    printf("The NPC has decided to show you their set of 3 from the month %s, a 2x multiplier is applied to their final score upon winning.\n", month_name[i]);
+                    break;
+                case 0: break;
+                default: printf("Error occurred\n");
+            }
+        }
+    }
+
+    if (decision_npc == 1) {
+        int type;
+        for (int i = 0; i < DECK_SIZE; i++) {
+            /*printf("i=%d: location=%d, month=%d, target month=%d, name=%s\n",
+                i,
+                card_locations[i],
+                card_info[i].month,
+                month,
+                card_info[i].name);*/
+
+            if (card_locations[i] == NPC && card_info[i].month == month) {
+                printf("%s-%s: %s ", month_name[month], month_plant[month], card_info[i].name);
+                switch (card_info[i].category) {
+                        case 0: type = BRIGHT; break;
+                        case 1: type = RIBBON; break;
+                        case 2: type = ANIMAL; break;
+                        case 3: type = JUNK; break;
+                        default: printf("Could not determine card type.\n");
+                    }
+                    //printf("category = %d\n", card_info[4 * i + j].category);
+                    printf("(%s)\n", card_type_name[type]);
+            }
+        }
+    }
 
     return;
  }
@@ -153,7 +214,6 @@ void show_set_of_three(void)
  {
     int available_cards = 0;
     int rand_card, index, i;
-    srand((unsigned) time(NULL)); // seed randomizer w/ current time
 
     // Count available cards
     for (i = 0; i < DECK_SIZE; i++) {
@@ -194,7 +254,7 @@ void tally_months(int tally[], int size, int location)
     for (int i = 0; i < size; i++) {
         tally[i] = 0;
     }
-    // count how many cards of each month are present
+    // count how many cards of each month are present for a given location
     for (int i = 0; i < DECK_SIZE; i++) {
         if (card_locations[i] == location) {
             month = card_info[i].month;

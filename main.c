@@ -9,6 +9,7 @@
 
  int main(void) 
  {
+    srand((unsigned) time(NULL));   //seeds with current time
     game_setup();
 
 
