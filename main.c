@@ -13,8 +13,10 @@
 
    if (argc > 1)
       seed = (unsigned) atoi(argv[1]);   //seed given on command line, same game each run
-   else
+   else {
       seed = (unsigned) time(NULL);      //no seed given, seeds with current time
+      printf("Seed: %u\n", seed);        //print so a random game can be replayed
+   }
 
    srand(seed);
    game_setup();
