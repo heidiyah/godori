@@ -1,0 +1,33 @@
+{
+  "name": "Godori",
+  "image": "mcr.microsoft.com/devcontainers/cpp:debian-12",
+  "remoteUser": "vscode",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  "mounts": [
+    "source=${localEnv:HOME}/.claude-containers/godori,target=/home/vscode/.claude,type=bind",
+    "source=${localWorkspaceFolder}/.devcontainer,target=${containerWorkspaceFolder}/.devcontainer,type=bind,readonly"
+  ],
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/vscode/.claude",
+    "GIT_SSH_COMMAND": "ssh -i /home/vscode/.claude/deploy_key -o IdentitiesOnly=yes -o UserKnownHostsFile=/home/vscode/.claude/known_hosts -o StrictHostKeyChecking=accept-new",
+    "GIT_CONFIG_COUNT": "1",
+    "GIT_CONFIG_KEY_0": "url.git@github.com:.insteadOf",
+    "GIT_CONFIG_VALUE_0": "https://github.com/"
+  },
+  "remoteEnv": {
+    "SSH_AUTH_SOCK": "",
+    "GPG_AGENT_INFO": ""
+  },
+  "runArgs": [
+    "--cap-drop=ALL",
+    "--security-opt=no-new-privileges"
+  ],
+  "customizations": {
+    "vscode": {
+      "extensions": ["anthropic.claude-code", "ms-vscode.cpptools"]
+    }
+  }
+}
