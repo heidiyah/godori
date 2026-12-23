@@ -7,9 +7,16 @@
 #include "godori.h"
 
 
- int main(void) 
+ int main(int argc, char *argv[])
  {
-   srand((unsigned) time(NULL));   //seeds with current time
+   unsigned int seed;
+
+   if (argc > 1)
+      seed = (unsigned) atoi(argv[1]);   //seed given on command line, same game each run
+   else
+      seed = (unsigned) time(NULL);      //no seed given, seeds with current time
+
+   srand(seed);
    game_setup();
    game_loop();
 

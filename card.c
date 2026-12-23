@@ -123,7 +123,7 @@ void show_set_of_three(void)
             scanf("%c", &answer);
 
             switch (answer) {
-                case 'y': case 'Y': participant_scores[PLAYER/2 - 1].multiplier = 2;
+                case 'y': case 'Y': participant_scores[PLAYER/2 - 1].multiplier *= 2;
                     printf("The enemy has seen your disadvantage, a 2x multiplier is applied to your final score upon winning.\n");
                     break;
                 case 'n': case 'N': break;
@@ -148,7 +148,7 @@ void show_set_of_three(void)
             decision_npc = rand() % 2; // 2 players, change if implementing multiple players
 
             switch (decision_npc) {
-                case 1: participant_scores[NPC/2 - 1].multiplier = 2;
+                case 1: participant_scores[NPC/2 - 1].multiplier *= 2;
                     printf("The NPC has decided to show you their set of 3 from the month %s, a 2x multiplier is applied to their final score upon winning.\n", month_name[i]);
                     break;
                 case 0: break;

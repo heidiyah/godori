@@ -17,6 +17,8 @@ bool redeal;
 void game_setup(void)
 {
     //select_rounds(); // NOT IMPLEMENTED YET IN GAMEPLAY
+    participant_scores[PLAYER/2 - 1].multiplier = 1;
+    participant_scores[NPC/2 - 1].multiplier = 1;
     deal_loop(); // puts cards in deck, picks dealer, deals, checks if redeal is needed
     check_set_of_four();
     printf("\n");
