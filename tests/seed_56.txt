@@ -1,0 +1,36 @@
+Let's see who goes first. We'll pick a random card.
+You get to go first!
+A set of 4 was dealt to the field, must deal again!
+Let's see who goes first. We'll pick a random card.
+The npc goes first!
+
+Player cards are:
+March-Cherry Blossom: Chaff (Junk)
+April-Wisteria: Chaff (Junk)
+June-Peony: Butterfly (Animal)
+July-Clover: Red Plain (Ribbon)
+September-Chrysanthemum: Sake Cup (Animal)
+September-Chrysanthemum: Blue Poetry (Ribbon)
+September-Chrysanthemum: Chaff (Junk)
+October-Maple: Chaff (Junk)
+October-Maple: Chaff (Junk)
+November-Paulownia: Chaff (Junk)
+
+Field cards are:
+April-Wisteria: Cuckoo (Animal)
+April-Wisteria: Chaff (Junk)
+May-Iris: Chaff (Junk)
+June-Peony: Blue Poetry (Ribbon)
+July-Clover: Boar (Animal)
+August-Pampas Grass: Moon (Bright)
+October-Maple: Deer (Animal)
+December-Willow: Lightning (Junk)
+
+Checking Player's hand for a set of 3....
+You have 3 cards of the month September, do you want to show them to double your final score? (answer y/n): The enemy has seen your disadvantage, a 2x multiplier is applied to your final score upon winning.
+Checking NPC's hand for a set of 3....
+The NPC has decided to show you their set of 3 from the month August, a 2x multiplier is applied to their final score upon winning.
+August-Pampas Grass: Geese (Animal)
+August-Pampas Grass: Chaff (Junk)
+August-Pampas Grass: Chaff (Junk)
+Completed startup

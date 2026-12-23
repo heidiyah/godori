@@ -1,0 +1,28 @@
+Let's see who goes first. We'll pick a random card.
+The npc goes first!
+
+Player cards are:
+February-Plum Blossom: Red Poetry (Ribbon)
+February-Plum Blossom: Chaff (Junk)
+March-Cherry Blossom: Curtain (Bright)
+June-Peony: Blue Poetry (Ribbon)
+June-Peony: Chaff (Junk)
+August-Pampas Grass: Geese (Animal)
+August-Pampas Grass: Chaff (Junk)
+September-Chrysanthemum: Blue Poetry (Ribbon)
+September-Chrysanthemum: Chaff (Junk)
+December-Willow: Plain Red (Ribbon)
+
+Field cards are:
+March-Cherry Blossom: Red Poetry (Ribbon)
+March-Cherry Blossom: Chaff (Junk)
+July-Clover: Boar (Animal)
+July-Clover: Chaff (Junk)
+August-Pampas Grass: Chaff (Junk)
+September-Chrysanthemum: Sake Cup (Animal)
+September-Chrysanthemum: Chaff (Junk)
+November-Paulownia: Chaff (Junk)
+
+Checking Player's hand for a set of 3....
+Checking NPC's hand for a set of 3....
+Completed startup
